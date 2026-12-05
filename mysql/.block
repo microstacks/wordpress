@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "type": "service",
+  "name": "mysql",
+  "path": "/mysql",
+  "hash": "530b65b2197aafea18258e50d0165b50",
+  "image": {
+    "name": "mysql",
+    "version": "9.7.1"
+  },
+  "command": [
+    "docker-entrypoint.sh"
+  ],
+  "args": [
+    "mysqld"
+  ],
+  "env": [
+    {
+      "key": "PATH",
+      "value": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+      "key": "GOSU_VERSION",
+      "value": "1.19"
+    },
+    {
+      "key": "MYSQL_MAJOR",
+      "value": "9.7"
+    },
+    {
+      "key": "MYSQL_VERSION",
+      "value": "9.7.1-1.el9"
+    },
+    {
+      "key": "MYSQL_SHELL_VERSION",
+      "value": "9.7.1-1.el9"
+    },
+    {
+      "key": "MYSQL_DATABASE",
+      "value": "wordpress"
+    },
+    {
+      "key": "MYSQL_ROOT_PASSWORD",
+      "value": "wordpress"
+    },
+    {
+      "key": "com.microstacks.block.bind",
+      "value": "true"
+    }
+  ],
+  "volumes": [
+    {
+      "type": "volume",
+      "target": "/var/lib/mysql"
+    }
+  ],
+  "endpoints": [
+    {
+      "port": 3306,
+      "protocol": "tcp"
+    },
+    {
+      "port": 33060,
+      "protocol": "tcp"
+    }
+  ],
+  "rank": 2,
+  "health": {
+    "Disabled": true
+  }
+}

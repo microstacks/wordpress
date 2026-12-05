@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "type": "gateway",
+  "image": {
+    "name": "caddy",
+    "version": "2"
+  },
+  "command": [
+    "caddy"
+  ],
+  "args": [
+    "reverse-proxy",
+    "--from",
+    ":80",
+    "--to",
+    "127.0.0.1:80"
+  ],
+  "env": [
+    {
+      "key": "PATH",
+      "value": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+      "key": "CADDY_VERSION",
+      "value": "v2.11.9"
+    },
+    {
+      "key": "XDG_CONFIG_HOME",
+      "value": "/config"
+    },
+    {
+      "key": "XDG_DATA_HOME",
+      "value": "/data"
+    },
+    {
+      "key": "com.microstacks.block.bind",
+      "value": "true"
+    }
+  ],
+  "endpoints": [
+    {
+      "port": 2019,
+      "protocol": "tcp"
+    },
+    {
+      "port": 443,
+      "protocol": "tcp"
+    },
+    {
+      "port": 443,
+      "protocol": "udp"
+    },
+    {
+      "port": 80,
+      "protocol": "tcp"
+    }
+  ],
+  "labels": {
+    "org.opencontainers.image.description": "a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go",
+    "org.opencontainers.image.documentation": "https://caddyserver.com/docs",
+    "org.opencontainers.image.licenses": "Apache-2.0",
+    "org.opencontainers.image.source": "https://github.com/caddyserver/caddy-docker",
+    "org.opencontainers.image.title": "Caddy",
+    "org.opencontainers.image.url": "https://caddyserver.com",
+    "org.opencontainers.image.vendor": "Light Code Labs",
+    "org.opencontainers.image.version": "v2.11.9"
+  },
+  "mode": "relative",
+  "health": {
+    "Disabled": true
+  }
+}
