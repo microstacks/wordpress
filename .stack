@@ -56,6 +56,7 @@
     }
   ],
   "labels": {
+    "com.microstacks.block.open.url": "http://{host}/",
     "org.opencontainers.image.description": "a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go",
     "org.opencontainers.image.documentation": "https://caddyserver.com/docs",
     "org.opencontainers.image.licenses": "Apache-2.0",
